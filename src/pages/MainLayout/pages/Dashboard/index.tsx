@@ -219,6 +219,7 @@ const DashboardContent = () => {
         artifactName={
           modalState.userArtifactModal.artifactName || 'cosmic-mirror'
         }
+        userArtifacts={userArtifacts}
       />
       <CommercialArtifactModal
         isOpen={modalState.commercialArtifactModal.isOpen}
