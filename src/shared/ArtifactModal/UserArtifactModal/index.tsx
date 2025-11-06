@@ -3,7 +3,6 @@ import {
   useSelectArtifactImage,
 } from '@/api/hooks/artifacts';
 import Modal from '@/shared/Modal';
-import { useUserStore } from '@/store/useStore';
 import { UserArtifact } from '@/types';
 import { useEffect, useState } from 'react';
 import ArtifactLoading from './ArtifactLoading';
@@ -15,6 +14,7 @@ interface UserArtifactModalProps {
   isOpen: boolean;
   onClose: () => void;
   artifactName: string;
+  userArtifacts: UserArtifact[];
 }
 
 type ModalState = 'unrevealed' | 'loading' | 'select-image' | 'revealed';
@@ -23,8 +23,8 @@ const UserArtifactModal = ({
   isOpen,
   onClose,
   artifactName,
+  userArtifacts,
 }: UserArtifactModalProps) => {
-  const { userArtifacts } = useUserStore();
   const [modalState, setModalState] = useState<ModalState>('unrevealed');
   const [hasGlow, setHasGlow] = useState(false);
   const [userArtifact, setUserArtifact] = useState<UserArtifact | null>(null);
